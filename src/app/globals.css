@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #040d0a;
+  --bg-surface: #0a1512;
+  --bg-surface-elevated: #0e1e19;
+  --bg-surface-hover: #122620;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-emerald: rgba(52, 211, 153, 0.22);
+  --text-primary: #f1f5f3;
+  --text-secondary: #98aba3;
+  --text-muted: #647a70;
+  --accent-primary: #34d399;
+  --accent-secondary: #10b981;
+  --accent-bright: #4ade80;
+  --accent-ink: #03140d;
+  --angel-color: #34d399;
+  --judge-color: #f43f5e;
+  --guide-color: #38bdf8;
+}
+
+html.light {
+  --bg-canvas: #f4f8f6;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #edf5f1;
+  --bg-surface-hover: #e3efe9;
+  --border-subtle: rgba(6, 40, 28, 0.1);
+  --border-emerald: rgba(16, 185, 129, 0.35);
+  --text-primary: #071912;
+  --text-secondary: #3f594e;
+  --text-muted: #6a8278;
+  --accent-primary: #10b981;
+  --accent-secondary: #059669;
+  --accent-bright: #22c55e;
+  --accent-ink: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ambient LaunchLoop emerald & subtle warm radial glow */
+.ll-ambient-bg {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 70% 55% at 15% 10%, rgba(16, 185, 129, 0.14), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 85% 5%, rgba(180, 140, 60, 0.08), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 60% 90%, rgba(6, 95, 70, 0.12), transparent 65%);
+}
+
+html.light .ll-ambient-bg {
+  background-image:
+    radial-gradient(ellipse 70% 55% at 15% 10%, rgba(16, 185, 129, 0.09), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 85% 5%, rgba(52, 211, 153, 0.06), transparent 60%);
+}
+
+.ll-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+}
+
+.ll-card-elevated {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+}
+
+.ll-btn-primary {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-bright));
+  color: var(--accent-ink);
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.ll-btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px -6px rgba(52, 211, 153, 0.45);
+}
+
+.ll-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ll-btn-secondary {
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ll-btn-secondary:hover:not(:disabled) {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-emerald);
+}
+
+.ll-input {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  border-radius: 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ll-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.18);
+}
+
+.ll-input::placeholder {
+  color: var(--text-muted);
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
